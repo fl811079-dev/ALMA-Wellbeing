@@ -1,9 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Send, CheckCircle2, Mail, User, MessageSquare, Phone } from "lucide-react";
-
-const WHATSAPP_NUMBER = "59164544229";
-const WHATSAPP_MSG = encodeURIComponent("Hola, me gustaría agendar una sesión de psicología o mentoría profesional");
+import { BRAND, buildWhatsAppUrl } from "@/lib/brand";
 
 type FormState = "idle" | "submitting" | "success";
 
@@ -57,9 +55,41 @@ export function Contact() {
     }
   };
 
+  const contactItems = [
+    {
+      icon: Phone,
+      label: "WhatsApp — " + BRAND.whatsapp.primary.label,
+      value: BRAND.whatsapp.primary.display,
+      href: buildWhatsAppUrl(BRAND.whatsapp.primary.number),
+    },
+    {
+      icon: Phone,
+      label: "WhatsApp — " + BRAND.whatsapp.secondary.label,
+      value: BRAND.whatsapp.secondary.display,
+      href: buildWhatsAppUrl(BRAND.whatsapp.secondary.number),
+    },
+    {
+      icon: Mail,
+      label: "Correo electrónico",
+      value: BRAND.email,
+      href: `mailto:${BRAND.email}`,
+    },
+    {
+      icon: MessageSquare,
+      label: "Tiempo de respuesta",
+      value: BRAND.responseTime,
+      href: null,
+    },
+    {
+      icon: User,
+      label: "Modalidad",
+      value: BRAND.modality,
+      href: null,
+    },
+  ];
+
   return (
     <section id="contacto-form" className="py-24 bg-secondary/30 relative overflow-hidden">
-      {/* Decorative background blobs */}
       <div className="absolute -top-32 -right-32 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-blue-400/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -73,38 +103,16 @@ export function Contact() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">Contáctanos</h2>
+            <h2 className="text-3xl md:text-4xl font-display font-bold mb-2">Contáctanos</h2>
+            <p className="text-sm font-semibold text-primary mb-4 tracking-wide uppercase">
+              {BRAND.tagline} — {BRAND.location}
+            </p>
             <p className="text-muted-foreground text-lg leading-relaxed mb-10">
-              ¿Tienes preguntas sobre nuestros servicios o deseas iniciar tu proceso de mentoría? Completa el formulario y el Dr. Fernando Cristian se pondrá en contacto contigo a la brevedad.
+              ¿Tienes preguntas sobre nuestros servicios o deseas iniciar tu proceso de mentoría? Completa el formulario y el {BRAND.doctor} se pondrá en contacto contigo a la brevedad.
             </p>
 
             <div className="space-y-6">
-              {[
-                {
-                  icon: Phone,
-                  label: "WhatsApp / Teléfono",
-                  value: "+591 64544229",
-                  href: `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MSG}`,
-                },
-                {
-                  icon: Mail,
-                  label: "Correo electrónico",
-                  value: "contacto@fercri.com",
-                  href: "mailto:contacto@fercri.com",
-                },
-                {
-                  icon: MessageSquare,
-                  label: "Tiempo de respuesta",
-                  value: "En menos de 24 horas hábiles",
-                  href: null,
-                },
-                {
-                  icon: User,
-                  label: "Modalidad",
-                  value: "Sesiones online para todo el mundo",
-                  href: null,
-                },
-              ].map((item, i) => (
+              {contactItems.map((item, i) => (
                 <div key={i} className="flex items-start gap-4">
                   <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0 mt-0.5">
                     <item.icon className="w-5 h-5" />
@@ -153,7 +161,7 @@ export function Contact() {
                     ¡Mensaje enviado!
                   </h3>
                   <p className="text-muted-foreground max-w-xs">
-                    Gracias por escribirnos. El Dr. Fernando Cristian se pondrá en contacto contigo pronto.
+                    Gracias por escribirnos. El {BRAND.doctor} se pondrá en contacto contigo pronto.
                   </p>
                   <button
                     onClick={() => setFormState("idle")}
@@ -164,7 +172,6 @@ export function Contact() {
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-6">
-                  {/* Name */}
                   <div>
                     <label htmlFor="name" className="block text-sm font-semibold text-foreground mb-2">
                       Nombre completo
@@ -185,7 +192,6 @@ export function Contact() {
                     )}
                   </div>
 
-                  {/* Email */}
                   <div>
                     <label htmlFor="email" className="block text-sm font-semibold text-foreground mb-2">
                       Correo electrónico
@@ -206,7 +212,6 @@ export function Contact() {
                     )}
                   </div>
 
-                  {/* Message */}
                   <div>
                     <label htmlFor="message" className="block text-sm font-semibold text-foreground mb-2">
                       Mensaje
@@ -227,7 +232,6 @@ export function Contact() {
                     )}
                   </div>
 
-                  {/* Submit */}
                   <button
                     type="submit"
                     disabled={formState === "submitting"}

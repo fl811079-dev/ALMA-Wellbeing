@@ -7,6 +7,7 @@ import Pitch from "@/pages/pitch";
 import Reporte from "@/pages/reporte";
 import NotFound from "@/pages/not-found";
 import { AlmaChat } from "@/components/alma/AlmaChat";
+import { DbAlert } from "@/components/alma/DbAlert";
 
 const queryClient = new QueryClient();
 
@@ -25,6 +26,7 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
+        <DbAlert />
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
           <Router />
           <AlmaChat />
