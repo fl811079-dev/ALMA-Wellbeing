@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "Rpg0peDPSrkl_J3iYgAyB"
+uri = "file://alma-app-template.zip"
+type = "unspecified"
+title = "ALMA-App Template"
