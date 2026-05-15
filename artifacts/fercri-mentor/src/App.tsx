@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/home";
 import Pitch from "@/pages/pitch";
 import Reporte from "@/pages/reporte";
+import ChatPage from "@/pages/chat";
 import NotFound from "@/pages/not-found";
 import { AlmaChat } from "@/components/alma/AlmaChat";
 import { DbAlert } from "@/components/alma/DbAlert";
@@ -15,6 +16,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/chat" component={ChatPage} />
       <Route path="/pitch" component={Pitch} />
       <Route path="/reporte" component={Reporte} />
       <Route component={NotFound} />

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { Menu, X } from "lucide-react";
+import { Menu, X, MessageCircleHeart } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export function Navbar() {
@@ -59,8 +59,14 @@ export function Navbar() {
                 {link.name}
               </button>
             ))}
-            <button 
-              onClick={() => scrollTo("#contacto")}
+            <Link href="/chat">
+              <button className="flex items-center gap-2 px-4 py-2.5 rounded-full font-medium text-sm border border-primary/30 text-primary hover:bg-primary/5 hover:-translate-y-0.5 transition-all duration-200">
+                <MessageCircleHeart className="w-4 h-4" />
+                Hablar con ALMA
+              </button>
+            </Link>
+            <button
+              onClick={() => scrollTo("#contacto-form")}
               className="px-5 py-2.5 rounded-full font-medium text-sm bg-primary text-primary-foreground shadow-md shadow-primary/20 hover:shadow-lg hover:shadow-primary/30 hover:-translate-y-0.5 transition-all duration-200"
             >
               Agendar Sesión
@@ -96,9 +102,15 @@ export function Navbar() {
                   {link.name}
                 </button>
               ))}
-              <button 
-                onClick={() => scrollTo("#contacto")}
-                className="mt-4 px-6 py-3 rounded-xl font-medium bg-primary text-primary-foreground shadow-md w-full text-center"
+              <Link href="/chat" onClick={() => setIsMobileMenuOpen(false)}>
+                <button className="flex items-center justify-center gap-2 w-full mt-4 px-6 py-3 rounded-xl font-medium border border-primary/30 text-primary">
+                  <MessageCircleHeart className="w-4 h-4" />
+                  Hablar con ALMA
+                </button>
+              </Link>
+              <button
+                onClick={() => scrollTo("#contacto-form")}
+                className="mt-3 px-6 py-3 rounded-xl font-medium bg-primary text-primary-foreground shadow-md w-full text-center"
               >
                 Agendar Sesión
               </button>
