@@ -27,3 +27,6 @@ timeoutMs = 20000
 
 [nix]
 packages = ["zip"]
+
+[objectStorage]
+defaultBucketID = "replit-objstore-37051323-3436-4225-9371-d3b2fc7d3b91"
