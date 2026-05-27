@@ -8,9 +8,10 @@ import {
   Phone,
   RefreshCw,
   Sparkles,
+  MessageCircle,
 } from "lucide-react";
 import { AvatarAlma } from "@/components/alma/AvatarAlma";
-import { BRAND, buildWhatsAppUrl } from "@/lib/brand";
+import { BRAND, buildWhatsAppUrl, getApiBase } from "@/lib/brand";
 
 type Message = {
   id: string;
@@ -59,12 +60,31 @@ const CALMA_PILLARS = [
   },
 ];
 
+const CTA_WA_URL = buildWhatsAppUrl(
+  BRAND.whatsapp.primary.number,
+  encodeURIComponent("Hola Dr. Cristodfer, quisiera una consulta personalizada"),
+);
+
 const WELCOME_MSG: Message = {
   id: "welcome",
   role: "assistant",
   content:
     "Bienvenido/a. Soy ALMA 🌿 — Asistente Logoterapéutica y Mediadora del Aprendizaje, creada por FERCRI Mentor bajo la supervisión clínica del Dr. (c) Cristofer.\n\nOpero bajo el framework C.A.L.M.A.: Conexión empática, Acompañamiento sin juicio, Lenguaje terapéutico adaptativo, Mediación del Aprendizaje y Autonomía progresiva.\n\nEste es un espacio seguro, confidencial y basado en evidencia científica. ¿Cómo te encuentras hoy?",
 };
+
+function AlmaCta() {
+  return (
+    <a
+      href={CTA_WA_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mt-2 inline-flex items-center gap-1.5 text-xs text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 font-medium transition-colors"
+    >
+      <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+      ¿Quieres una consulta personalizada? Escríbeme directamente →
+    </a>
+  );
+}
 
 export default function ChatPage() {
   const [messages, setMessages] = useState<Message[]>([WELCOME_MSG]);
@@ -84,7 +104,8 @@ export default function ChatPage() {
 
   const getOrCreateConversation = useCallback(async (): Promise<number> => {
     if (conversationId) return conversationId;
-    const res = await fetch("/api/gemini/conversations", {
+    const base = getApiBase();
+    const res = await fetch(`${base}/api/gemini/conversations`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ title: "ALMA Chat — Pantalla Completa" }),
@@ -110,8 +131,9 @@ export default function ChatPage() {
     setIsStreaming(true);
 
     try {
+      const base = getApiBase();
       const convId = await getOrCreateConversation();
-      const response = await fetch(`/api/gemini/conversations/${convId}/messages`, {
+      const response = await fetch(`${base}/api/gemini/conversations/${convId}/messages`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ content: text }),
@@ -322,27 +344,33 @@ export default function ChatPage() {
                     </div>
                   )}
 
-                  {/* Bubble */}
-                  <div
-                    className={`max-w-[78%] sm:max-w-[68%] px-4 py-3 rounded-2xl text-sm leading-relaxed shadow-sm ${
-                      msg.role === "user"
-                        ? "bg-primary text-primary-foreground rounded-br-sm"
-                        : "bg-secondary text-foreground rounded-bl-sm border border-border/60"
-                    }`}
-                  >
-                    {msg.content ? (
-                      <span className="whitespace-pre-wrap">{msg.content}</span>
-                    ) : (
-                      /* Typing dots */
-                      <span className="flex gap-1.5 items-center py-1">
-                        {[0, 150, 300].map((delay) => (
-                          <span
-                            key={delay}
-                            className="w-2 h-2 rounded-full bg-muted-foreground/60 animate-bounce"
-                            style={{ animationDelay: `${delay}ms` }}
-                          />
-                        ))}
-                      </span>
+                  {/* Bubble + CTA */}
+                  <div className="flex flex-col max-w-[78%] sm:max-w-[68%]">
+                    <div
+                      className={`px-4 py-3 rounded-2xl text-sm leading-relaxed shadow-sm ${
+                        msg.role === "user"
+                          ? "bg-primary text-primary-foreground rounded-br-sm"
+                          : "bg-secondary text-foreground rounded-bl-sm border border-border/60"
+                      }`}
+                    >
+                      {msg.content ? (
+                        <span className="whitespace-pre-wrap">{msg.content}</span>
+                      ) : (
+                        <span className="flex gap-1.5 items-center py-1">
+                          {[0, 150, 300].map((delay) => (
+                            <span
+                              key={delay}
+                              className="w-2 h-2 rounded-full bg-muted-foreground/60 animate-bounce"
+                              style={{ animationDelay: `${delay}ms` }}
+                            />
+                          ))}
+                        </span>
+                      )}
+                    </div>
+
+                    {/* CTA below each completed ALMA message */}
+                    {msg.role === "assistant" && msg.content && !isStreaming && (
+                      <AlmaCta />
                     )}
                   </div>
                 </motion.div>
@@ -386,6 +414,21 @@ export default function ChatPage() {
           </div>
         </div>
       </div>
+
+      {/* ── Floating CTA button (permanent) ─────────────────────── */}
+      <a
+        href={CTA_WA_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-24 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-2xl text-white text-sm font-semibold shadow-lg hover:opacity-90 active:scale-95 transition-all"
+        style={{
+          background: "linear-gradient(135deg, #25D366 0%, #128C7E 100%)",
+          boxShadow: "0 4px 20px rgba(37,211,102,0.4)",
+        }}
+      >
+        <MessageCircle className="w-4 h-4 shrink-0" />
+        <span>Consulta con Dr. Cristodfer →</span>
+      </a>
     </div>
   );
 }

@@ -47,3 +47,7 @@ export function buildWhatsAppUrl(number: string, message?: string): string {
   const msg = message ?? BRAND.defaultWhatsAppMessage;
   return `https://wa.me/${number}?text=${msg}`;
 }
+
+export function getApiBase(): string {
+  return (import.meta.env.VITE_API_URL as string | undefined) ?? "";
+}
