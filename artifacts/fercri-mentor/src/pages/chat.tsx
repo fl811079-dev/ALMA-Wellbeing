@@ -80,8 +80,7 @@ function AlmaCta() {
       rel="noopener noreferrer"
       className="mt-2 inline-flex items-center gap-1.5 text-xs text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 font-medium transition-colors"
     >
-      <MessageCircle className="w-3.5 h-3.5 shrink-0" />
-      ¿Quieres una consulta personalizada? Escríbeme directamente →
+      💙 ¿Necesitas apoyo personalizado? Escríbeme: wa.me/59164544229
     </a>
   );
 }
