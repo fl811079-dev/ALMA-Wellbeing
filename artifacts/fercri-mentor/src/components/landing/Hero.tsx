@@ -1,6 +1,10 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 
+const ALMA_IMG =
+  (import.meta.env.VITE_ALMA_AVATAR_URL as string | undefined) ??
+  "https://i.ibb.co/BHQDFkcs/1000159957.jpg";
+
 export function Hero() {
   const openWhatsApp = () => {
     const phone = "59164544229"; // +591 64544229 (Bolivia)
@@ -34,6 +38,27 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
+            {/* ALMA avatar */}
+            <div className="flex flex-col items-center sm:items-start mb-8">
+              <div
+                style={{
+                  width: 120,
+                  height: 120,
+                  borderRadius: "50%",
+                  overflow: "hidden",
+                  border: "2px solid #C9A84C",
+                  boxShadow: "0 8px 32px rgba(201,168,76,0.25), 0 2px 8px rgba(0,0,0,0.12)",
+                }}
+              >
+                <img
+                  src={ALMA_IMG}
+                  alt="ALMA"
+                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
+                />
+              </div>
+              <p className="mt-3 text-sm font-bold tracking-widest uppercase text-muted-foreground">ALMA</p>
+            </div>
+
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary font-medium text-sm mb-6 border border-primary/20">
               <Sparkles className="w-4 h-4" />
               <span>Psicología y Mentoría Profesional</span>

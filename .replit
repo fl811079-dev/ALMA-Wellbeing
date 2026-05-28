@@ -30,3 +30,8 @@ packages = ["zip"]
 
 [objectStorage]
 defaultBucketID = "replit-objstore-9b2694b4-54da-4378-bf80-e3979952c951"
+
+[userenv]
+
+[userenv.shared]
+VITE_ALMA_AVATAR_URL = "https://i.ibb.co/BHQDFkcs/1000159957.jpg"
